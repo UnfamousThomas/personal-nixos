@@ -61,15 +61,7 @@
     openwave.url = "github:rikkichy/openwave";
     openwave.inputs.nixpkgs.follows = "nixpkgs";
 
-    # Minecraft bot MCP server for testing Minestom servers. A plain source
-    # input: upstream ships no flake, and updating (or pointing this at a
-    # fork, e.g. for newer Minecraft versions) is one line here plus
-    # `nix flake update minecraft-mcp-server`; pkgs/minecraft-mcp-server.nix
-    # then needs its npmDepsHash refreshed if the lockfile changed.
-    minecraft-mcp-server.url = "github:yuniko-software/minecraft-mcp-server";
-    minecraft-mcp-server.flake = false;
-
-    # Flox (dev environments; not in nixpkgs). Deliberately NOT following
+# Flox (dev environments; not in nixpkgs). Deliberately NOT following
     # nixpkgs: its own pins are what the prebuilt cache (cache.flox.dev) matches.
     flox.url = "github:flox/flox/latest";
 

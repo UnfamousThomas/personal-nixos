@@ -449,22 +449,6 @@
         "type": "github"
       }
     },
-    "minecraft-mcp-server": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1775336369,
-        "narHash": "sha256-MbbtH8Nk//UXLDllXPdVO9dQVlc872LeCZFolaCGyQc=",
-        "owner": "yuniko-software",
-        "repo": "minecraft-mcp-server",
-        "rev": "240c8cec337ce152cc9e058ebdef511055808406",
-        "type": "github"
-      },
-      "original": {
-        "owner": "yuniko-software",
-        "repo": "minecraft-mcp-server",
-        "type": "github"
-      }
-    },
     "nix-jetbrains-plugins": {
       "inputs": {
         "flake-compat": "flake-compat_2",
@@ -653,7 +637,6 @@
         "flox": "flox",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
-        "minecraft-mcp-server": "minecraft-mcp-server",
         "nix-jetbrains-plugins": "nix-jetbrains-plugins",
         "nixos-facter": "nixos-facter",
         "nixpkgs": "nixpkgs_2",
