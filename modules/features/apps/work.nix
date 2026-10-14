@@ -10,10 +10,9 @@ in
     {
       home-manager.users.${config.my.user}.imports = [ homeManager.work ];
 
-      # deployments repo's shared charts/internal-ca -- trusts every
-      # self-signed cert in the infra cluster. Re-export if it rotates:
-      # kubectl -n cert-manager get secret internal-ca -o jsonpath='{.data.tls\.crt}' | base64 -d
-      security.pki.certificateFiles = [ ../../../assets/falloria-internal-ca.crt ];
+      # fleet-infra's root CA -- trusts every cert the fleet issues.
+      # Re-export from fleet-infra/falloria-root-ca.crt if it rotates.
+      security.pki.certificateFiles = [ ../../../assets/falloria-root-ca.crt ];
 
       # Flox sends usage metrics by default; this is its documented
       # system-wide switch (flox-config(1)).
