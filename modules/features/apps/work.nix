@@ -23,6 +23,24 @@ in
 
   flake.modules.homeManager.work =
     { lib, pkgs, ... }:
+    let
+      # JVM tools (Gradle, etc.) keep their own cacerts and never consult
+      # security.pki above, so repos whose flox env pulls a JDK (falloria-network,
+      # mono-services) can't resolve Artifact Keeper without this. Built from a
+      # real JDK's cacerts (well-known roots, correct keystore format) plus our
+      # one extra entry, rather than mutating the flox-provided JDK's store,
+      # which lives in the read-only Nix store. Re-export the cert from
+      # fleet-infra/falloria-root-ca.crt if it rotates (see assets/, above).
+      falloriaJavaTrustStore = pkgs.runCommand "falloria-java-cacerts" { nativeBuildInputs = [ pkgs.jdk ]; } ''
+        cp ${pkgs.jdk}/lib/openjdk/lib/security/cacerts $out
+        chmod u+w $out
+        keytool -importcert -noprompt -trustcacerts \
+          -alias falloria-root-ca \
+          -file ${../../../assets/falloria-root-ca.crt} \
+          -keystore $out \
+          -storepass changeit
+      '';
+    in
     {
       # devbase's team global tools (Flox `global` environment: Claude Code,
       # jq, ...) in every zsh. Published with devbase's environments/global.toml.
@@ -30,6 +48,8 @@ in
       programs.zsh.initContent = lib.mkAfter ''
         eval "$(flox activate -r thomas-palts/global -m run)"
       '';
+
+      home.sessionVariables.JDK_JAVA_OPTIONS = "-Djavax.net.ssl.trustStore=${falloriaJavaTrustStore} -Djavax.net.ssl.trustStorePassword=changeit";
 
       home.packages = [
         pkgs.slack
