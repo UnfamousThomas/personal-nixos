@@ -14,7 +14,7 @@
   # such setting yet, so changing them in the IDE sticks.
   #
   # Toolchains (JDK, Go, Node) are deliberately absent: they come from each
-  # project's devenv shell, which the direnv plugin picks up for run configs.
+  # project's devenv shell.
   flake.modules.homeManager.jetbrains =
     {
       config,
@@ -25,13 +25,26 @@
     let
       inherit (inputs.nix-jetbrains-plugins.lib) buildIdeWithPlugins;
 
+      # JBR ships its own cacerts (immutable, baked into the nix store) and
+      # ignores system PKI (security.pki.certificateFiles, used by work.nix
+      # for everything else) -- but each IDE also keeps its own additive
+      # trust store at <config>/ssl/cacerts (the same file "Settings > Tools >
+      # Server Certificates > +" writes to), which the platform merges with
+      # the JDK's cacerts at runtime. Pre-seeding that file gets Artifact
+      # Keeper (and anything else *.falloria.dev) trusted without a manual
+      # per-IDE "Accept certificate" click.
+      falloriaTrustStore = pkgs.runCommand "falloria-jetbrains-truststore" { nativeBuildInputs = [ pkgs.jdk ]; } ''
+        keytool -importcert -noprompt \
+          -alias falloria-root-ca \
+          -file ${../../../assets/falloria-root-ca.crt} \
+          -keystore $out -storepass changeit
+      '';
+
       # Every IDE.
       commonPlugins = [
         "com.github.catppuccin.jetbrains" # theme, matches Stylix's Catppuccin Mocha
         "com.github.catppuccin.jetbrains_icons" # file icons
         "nix-idea" # Nix syntax
-        "co.anbora.labs.direnv" # devenv/direnv environment for run configs
-        "zielu.gittoolbox" # inline blame, status of branches
         "mobi.hsz.idea.gitignore" # .gitignore and friends
         "ru.adelf.idea.dotenv" # .env files
         "izhangzhihao.rainbow.brackets" # bracket colouring
@@ -245,6 +258,13 @@
         ''
           run install -Dm644 ${disabled} "${dir}/disabled_plugins.txt"
           ${lib.concatStrings seed}
+          # Only if missing: a cert the user later adds in the IDE's own
+          # "Server Certificates" UI lands in this same file, and must not be
+          # clobbered on the next switch. If falloria-root-ca.crt rotates,
+          # `rm ${dir}/ssl/cacerts` to force reseeding.
+          if [ ! -e "${dir}/ssl/cacerts" ]; then
+            run install -Dm644 ${falloriaTrustStore} "${dir}/ssl/cacerts"
+          fi
         '';
     in
     {
