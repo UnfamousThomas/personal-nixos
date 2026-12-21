@@ -11,9 +11,8 @@
     # days, so bound how many kernel+initrd pairs can pile up on it.
     boot.loader.systemd-boot.configurationLimit = 5;
 
-    # Required for `tpm2-device=auto` in crypttab to be honored -- the
-    # legacy (non-systemd) initrd stage does not support TPM2-backed
-    # unlocking at all.
-    boot.initrd.systemd.enable = true;
+    # Scripted (non-systemd) initrd was removed from nixpkgs; systemd initrd
+    # is now unconditional, so there's nothing left to opt into here for
+    # `tpm2-device=auto` in crypttab.
   };
 }

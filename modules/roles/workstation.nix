@@ -40,5 +40,6 @@ in
     sony-device-center
     hidden-apps
     mirror-repos
+    imv
   ];
 }

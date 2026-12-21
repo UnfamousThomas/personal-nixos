@@ -121,6 +121,16 @@
             open-focused false
         }
 
+        // Steam games (app-id steam_app_<id>) leak mouse input to the other
+        // monitor in borderless/windowed modes, breaking look/aim. Force
+        // exclusive fullscreen pinned to the main monitor so the compositor
+        // confines the pointer.
+        window-rule {
+            match app-id=r#"^steam_app_\d+$"#
+            open-fullscreen true
+            open-on-output "HDMI-A-1"
+        }
+
         // Discord collapses its friends/channel rail itself once the window
         // is narrow enough, so pin the default width low enough (fixed
         // pixels, not a proportion -- breakpoints key on width) to trigger

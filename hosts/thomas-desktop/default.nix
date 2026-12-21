@@ -44,10 +44,14 @@ in
           # current column (2 per column), that's a 2x2 grid feel of up
           # to 4 windows, not 3 skinny columns.
 
-          # niri auto-sorts outputs by connector name (DP-1 before
+          # niri auto-sorts outputs by connector name (DP-2 before
           # HDMI-A-1), which put the U2414H on the right even though it
           # sits on the left. Pin both positions to the physical layout;
           # positions are in logical pixels (scale 1, so 1920x1080).
+          # focus-at-startup makes the P2722HE (right, DP-2) the one new
+          # windows -- including Steam and the games it launches -- land
+          # on, instead of relying on the connector-name sort putting it
+          # first (true today, but not guaranteed if a cable moves).
           home-manager.users.${config.my.user} = {
             home.stateVersion = "26.05";
             # niri takes over the power key by default (its own suspend is
@@ -60,8 +64,9 @@ in
               output "HDMI-A-1" {
                   position x=0 y=0
               }
-              output "DP-1" {
+              output "DP-2" {
                   position x=1920 y=0
+                  focus-at-startup
               }
             '';
             # Sidebar entry in Nautilus (Mod+E) pointing straight at the
