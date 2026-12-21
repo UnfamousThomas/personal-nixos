@@ -79,6 +79,13 @@ in
 
           programs.steam.remotePlay.openFirewall = true;
 
+          # intel_pstate's powersave governor ramps clocks up on demand,
+          # which adds latency right when a game host needs a steady tick
+          # rate (frame-time/network-tick jitter reads as "lag" to joined
+          # players). Desktop stays plugged in, so there's no battery
+          # trade-off to pinning clocks high instead.
+          powerManagement.cpuFreqGovernor = "performance";
+
           # GTX 1060 (Pascal) was on the nouveau driver, which has no
           # hardware video decode -- Firefox (and GPU work generally) fell
           # back to software rendering, hence the lag on videos and even on
