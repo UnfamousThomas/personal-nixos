@@ -8,10 +8,13 @@
       enable = true;
       enableDefaultConfig = false;
 
-      # Personal server, root login. ecdsa key, so 1Password's agent above
-      # can't hold it (ed25519/RSA only): IdentitiesOnly keeps ssh from
-      # trying the agent's keys against it first and getting rejected.
-      settings."46.225.156.102" = {
+      # Personal server, root login, aliased to "ai" so plain ssh/scp/rsync
+      # take it too (`scp mc root@ai:/usr/local/bin/mc`), not just hop.
+      # ecdsa key, so 1Password's agent above can't hold it (ed25519/RSA
+      # only): IdentitiesOnly keeps ssh from trying the agent's keys against
+      # it first and getting rejected.
+      settings."ai" = {
+        HostName = "46.225.156.102";
         User = "root";
         IdentityFile = "~/.ssh/id_ecdsa";
         IdentitiesOnly = true;
