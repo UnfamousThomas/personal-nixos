@@ -4,6 +4,21 @@
     # flake's overlay (modules/flake/overlays.nix).
     home.packages = [ pkgs.hop ];
 
+    # hop-ssh is the first-party ssh plugin, built alongside hop itself
+    # (pkgs/hop.nix); hop loads external plugins only from its plugins dir
+    # (~/.config/hop/plugins by default), never PATH.
+    xdg.configFile."hop/plugins/hop-ssh".source = "${pkgs.hop}/bin/hop-ssh";
+
+    # `hop ssh ai` / `hop ai`: the server's login and key live in ssh's own
+    # config (ssh.nix), so hop just needs to know the host.
+    xdg.configFile."hop/config.yaml".text = ''
+      ssh:
+        targets:
+          - name: ai
+            host: "46.225.156.102"
+            words: [ai]
+    '';
+
     programs.eza = {
       enable = true;
       git = true;

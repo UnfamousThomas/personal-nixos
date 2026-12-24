@@ -17,12 +17,19 @@ buildGoModule {
 
   vendorHash = "sha256-bLRoQ4t/9WXdiEv+9XX9FaHiheMk+9aheIEawkBWi3o=";
 
-  subPackages = [ "cmd/hop" ];
+  # hop-ssh is the first-party ssh plugin (modules/features/terminal/cli-tools.nix
+  # symlinks it into ~/.config/hop/plugins). It's a `main` package under
+  # plugins/, not a separate Go module, so it builds alongside cmd/hop.
+  subPackages = [
+    "cmd/hop"
+    "plugins/hop-ssh"
+  ];
 
   doInstallCheck = true;
   installCheckPhase = ''
     runHook preInstallCheck
     $out/bin/hop --help >/dev/null
+    $out/bin/hop-ssh info >/dev/null
     runHook postInstallCheck
   '';
 
