@@ -9,13 +9,13 @@
     # (~/.config/hop/plugins by default), never PATH.
     xdg.configFile."hop/plugins/hop-ssh".source = "${pkgs.hop}/bin/hop-ssh";
 
-    # `hop ssh ai` / `hop ai`: the server's login and key live in ssh's own
-    # config (ssh.nix), so hop just needs to know the host.
+    # `hop ssh ai` / `hop ai`: the server's address, login and key all live
+    # in ssh's own "ai" alias (ssh.nix), so hop just points at that alias.
     xdg.configFile."hop/config.yaml".text = ''
       ssh:
         targets:
           - name: ai
-            host: "46.225.156.102"
+            host: ai
             words: [ai]
     '';
 
