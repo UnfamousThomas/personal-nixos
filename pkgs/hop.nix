@@ -5,14 +5,14 @@
 }:
 buildGoModule {
   pname = "hop";
-  version = "0.2.0";
+  version = "0.1.0";
 
-  # No official Nix packaging upstream. Pinned to the v0.2.0 tag.
+  # No official Nix packaging upstream. Pinned to the v0.1.0 tag.
   src = fetchFromGitHub {
     owner = "UnfamousThomas";
     repo = "hop";
-    rev = "v0.2.0";
-    hash = "sha256-QAUAKk7Q03Jii1Sltkeq3h9l+U8+WLcOCs830aXRiIo=";
+    rev = "v0.1.0";
+    hash = "sha256-QLx6fPA6ozr6cPy9+kJc4SpRXtVpIEgqtH+g1dadX5Q=";
   };
 
   vendorHash = "sha256-bLRoQ4t/9WXdiEv+9XX9FaHiheMk+9aheIEawkBWi3o=";
