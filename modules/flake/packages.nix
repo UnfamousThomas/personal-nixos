@@ -9,6 +9,7 @@
         inherit (pkgs)
           sony-device-center
           gradient-wallpaper
+          hop
           ;
         inherit (inputs'.disko.packages) disko;
       };
@@ -16,7 +17,7 @@
       # Built by `nix flake check` (and CI). CI also builds both host
       # toplevels (.github/workflows/check.yml).
       checks = {
-        inherit (pkgs) sony-device-center gradient-wallpaper;
+        inherit (pkgs) sony-device-center gradient-wallpaper hop;
         install-shellcheck = pkgs.runCommand "install-shellcheck" { } ''
           ${pkgs.shellcheck}/bin/shellcheck ${../../install/install.sh} ${../../install/remote-install.sh} ${../../install/secrets-init.sh} ${../../install/build-iso.sh}
           touch $out

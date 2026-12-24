@@ -8,6 +8,7 @@
       sony-device-center = final.callPackage ../../pkgs/sony-device-center.nix { };
       gradient-wallpaper = final.callPackage ../../pkgs/gradient-wallpaper.nix { };
       granola = final.callPackage ../../pkgs/granola.nix { };
+      hop = final.callPackage ../../pkgs/hop.nix { };
 
       # The wallpaper panel's Flatten toggle, Built-in/Wallpaper/Community
       # palette-source tabs and Dark/Light/Auto switcher are hard-coded in

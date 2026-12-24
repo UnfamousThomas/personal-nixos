@@ -1,5 +1,9 @@
 {
-  flake.modules.homeManager.cli-tools = {
+  flake.modules.homeManager.cli-tools = { pkgs, ... }: {
+    # Not in nixpkgs; built from source (pkgs/hop.nix) and applied via the
+    # flake's overlay (modules/flake/overlays.nix).
+    home.packages = [ pkgs.hop ];
+
     programs.eza = {
       enable = true;
       git = true;
